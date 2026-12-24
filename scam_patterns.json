@@ -1,0 +1,64 @@
+{
+  "project": "CallShield AI",
+  "scam_patterns": [
+    {
+      "type": "Bank OTP Scam",
+      "keywords": ["otp", "one time password", "verification code", "pin", "password", "account blocked", "unlock account"],
+      "risk_score": 100,
+      "action": "BLOCK",
+      "example": "I am from your bank, give me your OTP to unlock your account"
+    },
+    {
+      "type": "Grandson Scam",
+      "keywords": ["grandson", "grandma", "grandpa", "in jail", "accident", "send money urgently", "don't tell mom"],
+      "risk_score": 95,
+      "action": "BLOCK",
+      "example": "Grandma, it's me, I am in jail, send money urgently, don't tell mom"
+    },
+    {
+      "type": "Fake Delivery Scam",
+      "keywords": ["package stuck", "delivery fee", "customs fee", "pay to release", "tracking link"],
+      "risk_score": 85,
+      "action": "BLOCK",
+      "example": "Your package is stuck, pay $5 delivery fee to release it"
+    },
+    {
+      "type": "Lottery Scam",
+      "keywords": ["you won", "lottery", "prize", "pay tax", "claim fee"],
+      "risk_score": 90,
+      "action": "BLOCK",
+      "example": "You won $10,000 lottery, pay $200 tax to claim it"
+    },
+    {
+      "type": "IRS / Tax Scam",
+      "keywords": ["irs", "tax", "arrest", "police will come", "pay now"],
+      "risk_score": 90,
+      "action": "BLOCK",
+      "example": "This is IRS, you owe tax, pay now or police will arrest you"
+    },
+    {
+      "type": "Tech Support Scam",
+      "keywords": ["computer virus", "microsoft", "apple support", "remote access", "install app"],
+      "risk_score": 85,
+      "action": "BLOCK",
+      "example": "Your computer has virus, install this app so we can fix it"
+    }
+  ],
+  "safe_patterns": [
+    {
+      "type": "Doctor Appointment",
+      "keywords": ["appointment", "confirm", "doctor", "clinic"],
+      "action": "ALLOW"
+    },
+    {
+      "type": "Family Check-in",
+      "keywords": ["how are you", "just checking", "call back"],
+      "action": "ALLOW"
+    }
+  ],
+  "rules": {
+    "otp_request_is_always_scam": true,
+    "pressure_tactics_increase_score": true,
+    "real_bank_never_asks_otp": true
+  }
+}
